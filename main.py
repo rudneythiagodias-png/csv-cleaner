@@ -6,24 +6,13 @@ from tkinter import filedialog, messagebox
 
 def limpar_csv(arquivo_entrada, arquivo_saida):
     try:
-        with open(arquivo_entrada, "r", encoding="utf-8") as arquivo:
+        with open(arquivo_entrada, "r", encoding="utf-8-sig", newline="") as arquivo:
             leitor = csv.DictReader(arquivo)
 
             if not leitor.fieldnames:
-                messagebox.showerror(
-                    "Erro",
-                    "O arquivo CSV não possui cabeçalho."
-                )
-                return
+                raise ValueError("O arquivo CSV não possui cabeçalho.")
 
             linhas = list(leitor)
-
-        if not linhas:
-            messagebox.showerror(
-                "Erro",
-                "O arquivo CSV está vazio."
-            )
-            return
 
         linhas_limpas = []
         registros_vistos = set()
@@ -40,16 +29,10 @@ def limpar_csv(arquivo_entrada, arquivo_saida):
                 registros_vistos.add(registro)
                 linhas_limpas.append(linha_limpa)
 
-        with open(
-            arquivo_saida,
-            "w",
-            newline="",
-            encoding="utf-8"
-        ) as arquivo:
-
+        with open(arquivo_saida, "w", newline="", encoding="utf-8") as arquivo:
             escritor = csv.DictWriter(
                 arquivo,
-                fieldnames=linhas_limpas[0].keys()
+                fieldnames=leitor.fieldnames
             )
 
             escritor.writeheader()
@@ -66,48 +49,36 @@ def limpar_csv(arquivo_entrada, arquivo_saida):
             f"Arquivo salvo em:\n{arquivo_saida}"
         )
 
-    except FileNotFoundError:
-        messagebox.showerror(
-            "Erro",
-            "O arquivo selecionado não foi encontrado."
-        )
-
     except Exception as erro:
         messagebox.showerror(
-            "Erro inesperado",
-            str(erro)
+            "Erro",
+            f"Não foi possível processar o arquivo.\n\n{erro}"
         )
 
 
-def selecionar_arquivo():
+def selecionar_csv():
     arquivo_entrada = filedialog.askopenfilename(
         title="Selecione o arquivo CSV",
-        filetypes=[
-            ("Arquivos CSV", "*.csv"),
-            ("Todos os arquivos", "*.*")
-        ]
+        filetypes=[("Arquivos CSV", "*.csv")]
     )
 
     if not arquivo_entrada:
         return
 
-    arquivo_saida = filedialog.asksaveasfilename(
-        title="Salvar CSV limpo",
-        defaultextension=".csv",
-        filetypes=[
-            ("Arquivos CSV", "*.csv")
-        ]
-    )
+    pasta = os.path.dirname(arquivo_entrada)
+    nome = os.path.splitext(os.path.basename(arquivo_entrada))[0]
 
-    if not arquivo_saida:
-        return
+    arquivo_saida = os.path.join(
+        pasta,
+        f"{nome}_limpo.csv"
+    )
 
     limpar_csv(arquivo_entrada, arquivo_saida)
 
 
 janela = tk.Tk()
 janela.title("CSV Cleaner")
-janela.geometry("500x300")
+janela.geometry("500x320")
 janela.resizable(False, False)
 
 titulo = tk.Label(
@@ -115,24 +86,24 @@ titulo = tk.Label(
     text="CSV CLEANER",
     font=("Arial", 24, "bold")
 )
-titulo.pack(pady=35)
+titulo.pack(pady=(35, 10))
 
 subtitulo = tk.Label(
     janela,
     text="Limpe seus arquivos CSV em poucos cliques",
     font=("Arial", 11)
 )
-subtitulo.pack(pady=5)
+subtitulo.pack(pady=(0, 30))
 
 botao = tk.Button(
     janela,
     text="SELECIONAR CSV",
-    command=selecionar_arquivo,
+    command=selecionar_csv,
     font=("Arial", 13, "bold"),
     width=25,
     height=2
 )
-botao.pack(pady=30)
+botao.pack()
 
 rodape = tk.Label(
     janela,
