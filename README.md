@@ -1,19 +1,29 @@
-# Python CSV Cleaner
+# CSV Cleaner
 
-Ferramenta simples desenvolvida em Python para limpeza e tratamento de arquivos CSV.
+Ferramenta desenvolvida em Python para limpeza e tratamento de arquivos CSV.
 
-## Funcionalidades
+## 🚀 Funcionalidades
 
-- Leitura de arquivos CSV
-- Remoção de registros duplicados
-- Limpeza de espaços extras
+- Seleção de arquivos CSV através de interface gráfica
+- Remoção de espaços desnecessários
+- Identificação de registros duplicados
+- Remoção automática de duplicados
 - Geração de um novo arquivo CSV
-- Relatório dos registros processados
+- Relatório com quantidade de registros processados
+- Tratamento de erros
 
-## Como executar
+## 🛠️ Tecnologias
 
-1. Coloque o arquivo `dados.csv` na mesma pasta do programa.
-2. Execute:
+- Python
+- CSV
+- Tkinter
+
+## ▶️ Como executar
+
+1. Instale o Python 3.
+2. Baixe ou clone este projeto.
+3. Abra a pasta do projeto no terminal.
+4. Execute:
 
 ```bash
 python main.py
